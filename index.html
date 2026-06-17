@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASWAD ADVENTURES – Experience the Magic of UAE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0A1E37;
+      --gold: #FFA03F;
+      --white: #fff;
+      --light: #f7f8fc;
+      --text: #4B4F58;
+      --radius: 14px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans', sans-serif; color: var(--text); background: var(--white); line-height: 1.7; }
+    h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; color: var(--navy); line-height: 1.3; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    /* UTILITIES */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .sec { padding: 88px 0; }
+    .sec-light { background: var(--light); }
+    .tag { display: inline-block; color: var(--gold); font-weight: 700; font-size: .75rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; }
+    .sec-title { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 12px; }
+    .sec-sub { color: #777; max-width: 580px; margin-bottom: 44px; font-size: .95rem; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block; background: var(--gold); color: var(--white);
+      padding: 13px 36px; border-radius: 50px;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .85rem;
+      text-transform: uppercase; letter-spacing: 1px;
+      transition: all .25s; box-shadow: 0 4px 18px rgba(255,160,63,.3);
+    }
+    .btn:hover { background: #e08830; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,160,63,.4); }
+    .btn-ghost { background: transparent; border: 2px solid rgba(255,255,255,.65); color: var(--white); box-shadow: none; }
+    .btn-ghost:hover { background: var(--gold); border-color: var(--gold); }
+    .btn-navy { background: var(--navy); color: var(--white); box-shadow: 0 4px 18px rgba(10,30,55,.25); }
+    .btn-navy:hover { background: #0c2448; }
+
+    /* NAVBAR */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(10,30,55,.96); backdrop-filter: blur(14px);
+      padding: 15px 24px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,160,63,.15);
+    }
+    .nav-logo { color: var(--white); font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.2rem; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: rgba(255,255,255,.8); font-size: .86rem; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding-top: 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('assets/banner/banner.png') center / cover no-repeat;
+      animation: kenBurns 18s ease-in-out infinite alternate;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(10,30,55,.85) 0%, rgba(10,30,55,.6) 60%, rgba(0,0,0,.4) 100%);
+    }
+    @keyframes kenBurns { from { transform: scale(1); } to { transform: scale(1.08); } }
+    .hero-content { position: relative; z-index: 1; color: var(--white); padding: 0 20px; max-width: 860px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,160,63,.15); border: 1px solid rgba(255,160,63,.45);
+      color: var(--gold); padding: 6px 20px; border-radius: 30px;
+      font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+      margin-bottom: 26px;
+    }
+    .hero-content h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); font-weight: 800; margin-bottom: 20px; line-height: 1.12; }
+    .hero-content h1 span { color: var(--gold); display: block; }
+    .hero-content p { font-size: clamp(.95rem, 2vw, 1.1rem); opacity: .88; max-width: 600px; margin: 0 auto 38px; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 0; flex-wrap: wrap;
+      margin-top: 60px; padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,.15);
+    }
+    .hero-stat { padding: 0 32px; border-right: 1px solid rgba(255,255,255,.15); text-align: center; }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat h3 { font-size: 2.2rem; color: var(--gold); font-weight: 800; line-height: 1; }
+    .hero-stat p { font-size: .78rem; opacity: .72; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+    /* DESTINATIONS */
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .dest-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      padding-top: 66%;
+      display: block;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(0,0,0,.14);
+      transition: transform .35s, box-shadow .35s;
+    }
+    .dest-card:hover { transform: translateY(-7px); box-shadow: 0 18px 44px rgba(0,0,0,.24); }
+    .dest-card img {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s;
+    }
+    .dest-card:hover img { transform: scale(1.06); }
+    .dest-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,30,55,.92) 0%, rgba(10,30,55,.15) 55%, transparent 100%);
+    }
+    .dest-info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      z-index: 2; padding: 20px 18px;
+    }
+    .dest-cat { color: var(--gold); font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; }
+    .dest-info h3 { color: var(--white); font-size: 1.05rem; margin-bottom: 8px; }
+    .dest-link {
+      color: var(--gold); font-size: .78rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: gap .2s;
+    }
+    .dest-card:hover .dest-link { gap: 9px; }
+
+    /* PACKAGES */
+    .pkg-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 44px; }
+    .pkg-tab {
+      padding: 10px 24px; border-radius: 30px; border: 2px solid #e8ebf3;
+      font-family: 'Montserrat', sans-serif; font-size: .78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px; cursor: pointer;
+      background: var(--white); color: var(--text); transition: all .25s;
+    }
+    .pkg-tab.active, .pkg-tab:hover { background: var(--gold); border-color: var(--gold); color: var(--white); box-shadow: 0 4px 16px rgba(255,160,63,.3); }
+    .pkg-section { display: none; }
+    .pkg-section.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+
+    /* Modern Card */
+    .pkg-card {
+      border-radius: 20px; overflow: hidden; position: relative;
+      box-shadow: 0 4px 24px rgba(0,0,0,.10);
+      transition: transform .35s, box-shadow .35s;
+      background: var(--white);
+    }
+    .pkg-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,.18); }
+
+    /* Image fills card, overlay on hover */
+    .pkg-img {
+      position: relative; height: 260px; overflow: hidden;
+    }
+    .pkg-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s; }
+    .pkg-card:hover .pkg-img img { transform: scale(1.08); }
+
+    /* Badge on image top-left */
+    .pkg-badge {
+      position: absolute; top: 14px; left: 14px; z-index: 3;
+      background: var(--gold); color: var(--white);
+      padding: 5px 14px; border-radius: 20px;
+      font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.2);
+    }
+    .pkg-card.featured .pkg-badge { background: var(--navy); border: 1.5px solid var(--gold); }
+
+    /* Price chip on image bottom-right */
+    .pkg-price-chip {
+      position: absolute; bottom: 14px; right: 14px; z-index: 3;
+      background: rgba(10,30,55,.82); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,160,63,.4);
+      color: var(--white); border-radius: 12px; padding: 7px 14px; text-align: right;
+    }
+    .pkg-price-chip .price-main { font-family: 'Montserrat', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--gold); line-height: 1; }
+    .pkg-price-chip .price-old { font-size: .72rem; color: rgba(255,255,255,.55); text-decoration: line-through; display: block; margin-top: 2px; }
+
+    /* Dark gradient overlay at bottom of image */
+    .pkg-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,30,55,.72) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    /* Image bottom title (always visible) */
+    .pkg-img-title {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      padding: 16px 16px 14px;
+    }
+    .pkg-img-title h3 { color: var(--white); font-size: 1.05rem; font-weight: 700; margin: 0; line-height: 1.3; }
+    .pkg-img-title span { color: rgba(255,255,255,.65); font-size: .75rem; display: block; margin-top: 2px; }
+
+    /* Body below image */
+    .pkg-body { padding: 20px 20px 22px; }
+    .pkg-features { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .pkg-features li {
+      display: flex; align-items: center; gap: 9px;
+      font-size: .84rem; color: var(--text);
+    }
+    .pkg-features li::before {
+      content: '';
+      width: 18px; height: 18px; min-width: 18px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #e08020);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .6rem; color: #fff; font-weight: 800;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+      background-size: 11px; background-repeat: no-repeat; background-position: center;
+      background-color: var(--gold);
+    }
+    .pkg-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; text-align: center; border-radius: 12px; padding: 13px;
+    }
+    .pkg-btn::after { content: '→'; font-size: 1rem; transition: transform .2s; }
+    .pkg-card:hover .pkg-btn::after { transform: translateX(4px); }
+
+    /* Featured card accent */
+    .pkg-card.featured { outline: 2.5px solid var(--gold); outline-offset: -2px; }
+    .pkg-card.featured .pkg-body .pkg-features li { color: var(--text); }
+
+    /* Duration row */
+    .pkg-duration {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: .75rem; color: #888; margin-bottom: 12px;
+      background: #f3f4f8; border-radius: 20px; padding: 4px 12px;
+    }
+
+    /* GALLERY */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 220px 220px;
+      gap: 12px;
+    }
+    .g-item {
+      border-radius: 10px; overflow: hidden;
+      position: relative; cursor: pointer;
+    }
+    .g-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s; }
+    .g-item:hover img { transform: scale(1.07); }
+    .g-item.g-tall { grid-row: span 2; }
+    .g-item.g-wide { grid-column: span 2; }
+
+    /* SERVICES */
+    .srv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .srv-card {
+      text-align: center; padding: 38px 24px; border-radius: 20px;
+      background: var(--white);
+      border: 1px solid #eceef6;
+      box-shadow: 0 4px 0 #e0e3ee, 0 8px 24px rgba(0,0,0,.06);
+      transition: transform .25s, box-shadow .25s;
+      position: relative; overflow: hidden;
+    }
+    .srv-card::before {
+      content: ''; position: absolute; top: -40px; right: -40px;
+      width: 100px; height: 100px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,160,63,.12), transparent 70%);
+    }
+    .srv-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 0 0 #e0e3ee, 0 20px 40px rgba(255,160,63,.15); }
+    .srv-icon {
+      width: 68px; height: 68px; border-radius: 18px;
+      background: linear-gradient(145deg, #fff8f0, #ffe8cc);
+      border: none;
+      box-shadow: 4px 4px 10px rgba(255,140,40,.25), -2px -2px 6px rgba(255,255,255,.9);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+    }
+    .srv-icon svg { width: 30px; height: 30px; fill: var(--gold); }
+    .srv-card h3 { font-size: .96rem; margin-bottom: 7px; }
+    .srv-card p { font-size: .84rem; color: #777; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .about-img-box { position: relative; padding-bottom: 28px; padding-right: 28px; }
+    .about-img-box img { width: 100%; height: 480px; object-fit: cover; object-position: center top; border-radius: var(--radius); display: block; }
+    .about-stat-badge {
+      position: absolute; bottom: 0; right: 0;
+      background: var(--gold); color: var(--white);
+      padding: 20px 22px; border-radius: var(--radius); text-align: center;
+      box-shadow: 0 8px 28px rgba(255,160,63,.42);
+      min-width: 120px;
+    }
+    .about-stat-badge h3 { font-size: 2rem; color: var(--white); line-height: 1; }
+    .about-stat-badge p { font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; opacity: .9; }
+    .check-list { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+    .check-list li { display: flex; gap: 11px; align-items: center; font-size: .92rem; }
+    .check-list li::before {
+      content: "✓"; background: var(--gold); color: var(--white);
+      border-radius: 50%; width: 22px; height: 22px; min-width: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; font-weight: 700;
+    }
+
+    /* WHY US */
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .why-card {
+      background: var(--white); border-radius: 20px; padding: 28px 24px;
+      border: 1px solid #eceef6;
+      box-shadow: 0 4px 0 #dde1ee, 0 8px 20px rgba(0,0,0,.05);
+      transition: transform .2s, box-shadow .2s;
+      position: relative; overflow: hidden;
+    }
+    .why-card::after {
+      content: ''; position: absolute; bottom: -30px; left: -30px;
+      width: 80px; height: 80px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,160,63,.08), transparent 70%);
+    }
+    .why-card:hover { transform: translateY(-5px); box-shadow: 0 0 0 #dde1ee, 0 16px 36px rgba(255,160,63,.13); }
+    .why-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(145deg, #fff8f0, #ffe8cc);
+      box-shadow: 3px 3px 8px rgba(255,140,40,.2), -2px -2px 5px rgba(255,255,255,.9);
+      border: none;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+    }
+    .why-icon svg { width: 26px; height: 26px; fill: var(--gold); }
+    .why-card h4 { font-size: .96rem; margin-bottom: 7px; }
+    .why-card p { font-size: .84rem; color: #777; }
+
+    /* BOOKING STEPS */
+    .steps-row { display: flex; align-items: flex-start; gap: 0; position: relative; }
+    .steps-row::before {
+      content: ''; position: absolute;
+      top: 28px; left: calc(16.66% + 30px); right: calc(16.66% + 30px); height: 2px;
+      background: linear-gradient(90deg, var(--gold) 0%, #dde3ef 50%, var(--gold) 100%);
+    }
+    .step-item { flex: 1; text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+    .step-num {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(145deg, #ffb347, #e08020);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.4rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+      box-shadow: 4px 4px 12px rgba(200,100,10,.35), -2px -2px 6px rgba(255,200,100,.4), 0 0 0 6px rgba(255,160,63,.12);
+    }
+    .step-item h3 { font-size: .96rem; margin-bottom: 7px; }
+    .step-item p { font-size: .84rem; color: #777; }
+
+    /* TESTIMONIAL */
+    .testi-section {
+      background: linear-gradient(135deg, #0A1E37, #0d2848);
+      padding: 88px 24px; text-align: center; position: relative; overflow: hidden;
+    }
+    .testi-section::before {
+      content: ''; position: absolute;
+      top: -80px; left: -80px;
+      width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,160,63,.12), transparent 70%);
+    }
+    .testi-section::after {
+      content: ''; position: absolute;
+      bottom: -80px; right: -80px;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,160,63,.1), transparent 70%);
+    }
+    .testi-inner { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; color: var(--white); }
+    .testi-quote-icon {
+      width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 24px;
+      background: linear-gradient(145deg, #ffb347, #e08020);
+      box-shadow: 4px 4px 12px rgba(200,100,10,.4), -2px -2px 6px rgba(255,200,100,.3);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .testi-quote-icon svg { width: 26px; height: 26px; fill: #fff; }
+    .stars { color: var(--gold); font-size: 1.2rem; letter-spacing: 4px; margin-bottom: 22px; }
+    .testi-inner blockquote { font-size: 1.08rem; opacity: .88; font-style: italic; line-height: 1.9; margin-bottom: 28px; }
+    .testi-author { display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .testi-avatar {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: linear-gradient(145deg, #ffb347, #e08020);
+      box-shadow: 3px 3px 8px rgba(200,100,10,.3), -2px -2px 5px rgba(255,200,100,.3);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem; color: var(--white);
+    }
+    .testi-author cite { color: var(--gold); font-weight: 700; font-style: normal; font-size: .9rem; }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+    .contact-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #eceef6; font-size: .9rem; color: var(--text); }
+    .contact-item:last-of-type { border-bottom: none; }
+    .contact-ico { width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, rgba(255,160,63,.18), rgba(255,160,63,.06)); border: 1.5px solid rgba(255,160,63,.25); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-ico svg { width: 20px; height: 20px; fill: var(--gold); }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      padding: 13px 15px; border: 2px solid #eceef6;
+      border-radius: 10px; font-family: inherit; font-size: .9rem;
+      outline: none; transition: border-color .2s; width: 100%;
+      background: var(--white); color: var(--text);
+    }
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus { border-color: var(--gold); }
+    .contact-form button { border: none; cursor: pointer; width: 100%; }
+
+    /* FOOTER */
+    footer { background: #060f1f; color: #8fa4c4; padding: 60px 24px 26px; }
+    .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 44px; }
+    .foot-logo { color: var(--white); font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.15rem; margin-bottom: 12px; }
+    .foot-logo span { color: var(--gold); }
+    .foot-desc { font-size: .86rem; line-height: 1.8; }
+    .foot-col h4 { color: var(--white); margin-bottom: 14px; font-size: .88rem; letter-spacing: .5px; }
+    .foot-col ul { display: flex; flex-direction: column; gap: 8px; }
+    .foot-col a { color: #8fa4c4; font-size: .86rem; transition: color .2s; }
+    .foot-col a:hover { color: var(--gold); }
+    .foot-bottom { border-top: 1px solid #1a2b4a; padding-top: 20px; text-align: center; font-size: .8rem; }
+
+    /* WHATSAPP FLOAT */
+    .wa-float {
+      position: fixed; bottom: 26px; right: 26px; z-index: 999;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25d366; color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; box-shadow: 0 6px 20px rgba(37,211,102,.4);
+      transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .dest-grid { grid-template-columns: repeat(2, 1fr); }
+      .dest-card { padding-top: 60%; }
+      .srv-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: 200px 200px; }
+      .g-item.g-wide { grid-column: span 2; }
+    }
+    @media (max-width: 860px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-box { padding-bottom: 20px; padding-right: 20px; }
+      .about-img-box img { height: 360px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+      .steps-row::before { display: none; }
+      .steps-row { flex-direction: column; align-items: center; gap: 28px; }
+      .step-item { max-width: 340px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links, .nav-book { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 60px; left: 0; right: 0;
+        background: rgba(10,30,55,.98); padding: 16px 24px; gap: 0;
+      }
+      .nav-links.open li a { display: block; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+      .dest-grid { grid-template-columns: 1fr; }
+      .dest-card { padding-top: 56%; }
+      .srv-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(5, 160px);
+      }
+      .g-item.g-tall { grid-row: span 1; }
+      .g-item.g-wide { grid-column: span 2; }
+      .foot-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 0; }
+      .hero-stat { padding: 0 16px; }
+      .pkg-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">ASWAD <span>ADVENTURES</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn nav-book" href="https://wa.me/971504843172" target="_blank">Book Now</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-pill">✦ Premium UAE Travel Agency</div>
+    <h1>Unlock the Magic of<span>Dubai &amp; UAE</span></h1>
+    <p>Experience iconic landmarks, thrilling desert safaris &amp; luxury tours crafted exclusively for you by Aswad Adventures.</p>
+    <div class="hero-btns">
+      <a href="#packages" class="btn">Explore Packages</a>
+      <a href="#about" class="btn btn-ghost">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><h3>10+</h3><p>Years Experience</p></div>
+      <div class="hero-stat"><h3>25+</h3><p>Destinations</p></div>
+      <div class="hero-stat"><h3>5K+</h3><p>Happy Travelers</p></div>
+      <div class="hero-stat"><h3>98%</h3><p>Satisfaction</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="sec" id="destinations">
+  <div class="container">
+    <p class="tag">Popular Dubai Places</p>
+    <h2 class="sec-title">Explore Must-See Landmarks</h2>
+    <p class="sec-sub">Over 25 iconic destinations — from the majestic Burj Khalifa to serene Desert Safari experiences.</p>
+    <div class="dest-grid">
+      <div class="dest-card">
+        <img src="assets/img_05.png" alt="Dubai Mall" loading="lazy" />
+        <div class="dest-overlay"></div>
+        <div class="dest-info"><div class="dest-cat">Shopping &amp; Entertainment</div><h3>Dubai Mall</h3><a href="https://wa.me/971504843172" class="dest-link">Book Now →</a></div>
+      </div>
+      <div class="dest-card">
+        <img src="assets/img_06.png" alt="Desert Safari" loading="lazy" />
+        <div class="dest-overlay"></div>
+        <div class="dest-info"><div class="dest-cat">Adventure</div><h3>Desert Safari</h3><a href="https://wa.me/971504843172" class="dest-link">Book Now →</a></div>
+      </div>
+      <div class="dest-card">
+        <img src="assets/img_07.png" alt="Burj Khalifa" loading="lazy" />
+        <div class="dest-overlay"></div>
+        <div class="dest-info"><div class="dest-cat">Landmark</div><h3>Burj Khalifa</h3><a href="https://wa.me/971504843172" class="dest-link">Book Now →</a></div>
+      </div>
+      <div class="dest-card">
+        <img src="assets/img_08.png" alt="Dubai Creek" loading="lazy" />
+        <div class="dest-overlay"></div>
+        <div class="dest-info"><div class="dest-cat">Heritage</div><h3>Dubai Creek</h3><a href="https://wa.me/971504843172" class="dest-link">Book Now →</a></div>
+      </div>
+      <div class="dest-card">
+        <img src="assets/img_09.png" alt="Palm Jumeirah" loading="lazy" />
+        <div class="dest-overlay"></div>
+        <div class="dest-info"><div class="dest-cat">Luxury</div><h3>Palm Jumeirah</h3><a href="https://wa.me/971504843172" class="dest-link">Book Now →</a></div>
+      </div>
+      <div class="dest-card">
+        <img src="assets/img_10.png" alt="Dubai Frame" loading="lazy" />
+        <div class="dest-overlay"></div>
+        <div class="dest-info"><div class="dest-cat">Attraction</div><h3>Dubai Frame</h3><a href="https://wa.me/971504843172" class="dest-link">Book Now →</a></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="https://wa.me/971504843172" class="btn btn-navy">View All Destinations</a>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="sec sec-light" id="packages">
+  <div class="container">
+    <p class="tag" style="display:block;text-align:center">All Packages</p>
+    <h2 class="sec-title" style="text-align:center">Choose Your Perfect Adventure</h2>
+    <p class="sec-sub" style="margin:0 auto 32px;text-align:center">From desert safaris to city tours — exclusive packages for every traveler.</p>
+
+    <!-- TABS -->
+    <div class="pkg-tabs">
+      <button class="pkg-tab active" onclick="showTab('desert')">🏜️ Desert Safari</button>
+      <button class="pkg-tab" onclick="showTab('morning')">🌅 Morning Safari</button>
+      <button class="pkg-tab" onclick="showTab('city')">🏙️ City Tours</button>
+      <button class="pkg-tab" onclick="showTab('day')">🚗 Day Tours</button>
+    </div>
+
+    <!-- DESERT SAFARI -->
+    <div class="pkg-section active" id="tab-desert">
+      <!-- Evening -->
+      <div class="pkg-card">
+        <div class="pkg-img"><img src="assets/img_11.png" alt="Evening Desert Safari" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="pkg-badge">Evening</span>
+          <h3 class="pkg-name">Evening Desert Safari</h3>
+          <div class="pkg-price">AED 89 <s>AED 120</s></div>
+          <p style="font-size:.82rem;color:#777;margin-bottom:12px">⏰ Duration: Full Day 8AM – 5PM</p>
+          <ul class="pkg-features">
+            <li>Pickup &amp; Drop Off 4×4</li>
+            <li>Dune Bashing &amp; Sand Boarding</li>
+            <li>Sunset Pictures &amp; Camel Ride</li>
+            <li>Unlimited Tea, Coffee &amp; Drinks</li>
+            <li>Belly Dance, Fire &amp; Tanura Show</li>
+            <li>Hubbly Bubble (Sheesha)</li>
+            <li>Henna Painting &amp; Traditional Costumes</li>
+            <li>BBQ &amp; Buffet Dinner (Veg &amp; Non-Veg)</li>
+          </ul>
+          <a href="https://wa.me/971504843172" class="btn pkg-btn" rel="noopener noreferrer" target="_blank">Book Now</a>
+        </div>
+      </div>
+      <!-- Premium -->
+      <div class="pkg-card featured">
+        <div class="pkg-img"><img src="assets/img_12.png" alt="Premium Evening Desert" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="pkg-badge">⭐ Premium</span>
+          <h3 class="pkg-name">Premium Evening Desert</h3>
+          <div class="pkg-price">AED 250 <s>AED 320</s></div>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.6);margin-bottom:12px">⏰ Duration: Full Day 8AM – 5PM</p>
+          <ul class="pkg-features">
+            <li>Pickup &amp; Drop Off 4×4</li>
+            <li>Red Dunes Bashing &amp; High Dune Drive</li>
+            <li>Drive Through Camel Farms</li>
+            <li>Quad Bike Ride 30–40 Min</li>
+            <li>Sand Boarding &amp; Sunset Pictures</li>
+            <li>Camel Ride &amp; Unlimited Drinks</li>
+            <li>All Shows + Henna + Sheesha</li>
+            <li>BBQ &amp; Buffet Dinner (Veg &amp; Non-Veg)</li>
+          </ul>
+          <a href="https://wa.me/971504843172" class="btn pkg-btn" rel="noopener noreferrer" target="_blank">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MORNING SAFARI -->
+    <div class="pkg-section" id="tab-morning">
+      <!-- VIP Luxury -->
+      <div class="pkg-card featured">
+        <div class="pkg-img"><img src="assets/img_13.png" alt="VIP Morning Desert Safari" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="pkg-badge">👑 VIP Luxury</span>
+          <h3 class="pkg-name">VIP Morning Desert Safari</h3>
+          <div style="font-size:.82rem;color:rgba(255,255,255,.6);margin:4px 0 8px">Pick-up 7:00–7:30 AM &nbsp;|&nbsp; Drop-off 11:00–11:30 AM</div>
+          <div class="pkg-price">From AED 250<span style="font-size:.8rem;color:rgba(255,255,255,.5);margin-left:6px">/person</span></div>
+          <ul class="pkg-features">
+            <li>VIP Land Cruiser Pick-up from doorstep</li>
+            <li>Extreme Dune Bashing on Red Desert Hills</li>
+            <li>Camel Ride &amp; Sandboarding</li>
+            <li>Photoshoot — Golden Light, Golden Memories</li>
+            <li>Tea, Cold Drink &amp; Water included</li>
+            <li>🎁 Free Camel Ride + Photo Session on booking</li>
+          </ul>
+          <a href="https://wa.me/971504843172" class="btn pkg-btn" rel="noopener noreferrer" target="_blank">Book Now</a>
+        </div>
+      </div>
+      <!-- With Quad Bike -->
+      <div class="pkg-card">
+        <div class="pkg-img"><img src="assets/img_14.png" alt="Morning Safari + Quad Bike" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="pkg-badge">Adventure</span>
+          <h3 class="pkg-name">Morning Safari + Quad Bike</h3>
+          <div class="pkg-price">AED 250</div>
+          <ul class="pkg-features">
+            <li>Morning Desert Safari</li>
+            <li>Camel Ride included</li>
+            <li>Quad Bike Ride</li>
+            <li>Professional Guide</li>
+          </ul>
+          <a href="https://wa.me/971504843172" class="btn pkg-btn" rel="noopener noreferrer" target="_blank">Book Now</a>
+        </div>
+      </div>
+      <!-- With Buggy -->
+      <div class="pkg-card">
+        <div class="pkg-img"><img src="assets/img_15.png" alt="Morning Safari + Buggy" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="pkg-badge">Thrill</span>
+          <h3 class="pkg-name">Morning Safari + Buggy</h3>
+          <div class="pkg-price">AED 500</div>
+          <ul class="pkg-features">
+            <li>Morning Desert Safari</li>
+            <li>Camel Ride included</li>
+            <li>Buggy Ride in Dunes</li>
+            <li>Professional Guide</li>
+          </ul>
+          <a href="https://wa.me/971504843172" class="btn pkg-btn" rel="noopener noreferrer" target="_blank">Book Now</a>
+        </div>
+      </div>
+      <!-- With Razor -->
+      <div class="pkg-card">
+        <div class="pkg-img"><img src="assets/unsplash_fCW1hWq2nq0.png" alt="Morning Safari + Razor" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="pkg-badge">Extreme</span>
+          <h3 class="pkg-name">Morning Safari + Razor</h3>
+          <div class="pkg-price">AED 600</div>
+          <ul class="pkg-features">
+            <li>Morning Desert Safari</li>
+            <li>Camel Ride included</li>
+            <li>Razor UTV Ride</li>
+            <li>Professional Guide</li>
+          </ul>
+          <a href="https://wa.me/971504843172" class="btn pkg-btn" rel="noopener noreferrer" target="_blank">Book Now</a>
+        </div>
+      </div>
+      <!-- With Can-Am -->
+      <div class="pkg-card">
+        <div class="pkg-img"><img src="assets/unsplash_FQ96bh4O1tY.png" alt="Morning Safari + Can-Am" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="pkg-badge">Ultimate</span>
+          <h3 class="pkg-name">Morning Safari + Can-Am</h3>
+          <div class="pkg-price">AED 800</div>
+          <ul class="pkg-features">
+            <li>Morning Desert Safari</li>
+            <li>Camel Ride included</li>
+            <li>Can-Am SXS Ride</li>
+            <li>Professional Guide</li>
+          </ul>
+          <a href="https://wa.me/971504843172" class="btn pkg-btn" rel="noopener noreferrer" target="_blank">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CITY TOURS -->
+    <div class="pkg-section" id="tab-city">
+      <!-- Dubai City Tour -->
+      <div class="pkg-card">
+        <div class="pkg-img"><img src="assets/img_07.png" alt="Dubai City Tour" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="pkg-badge">City</span>
+          <h3 class="pkg-name">Dubai City Tour</h3>
+          <div class="pkg-price">AED 600</div>
+          <p style="font-size:.82rem;color:#777;margin-bottom:12px">⏰ Duration: 5–6 Hours</p>
+          <ul class="pkg-features">
+            <li>Burj Al Arab Drive-by</li>
+            <li>Atlantis The Palm</li>
+            <li>Burj Khalifa &amp; Beach</li>
+            <li>Jumeirah Mosque Drive-by</li>
+            <li>Gold Souk &amp; Spice Souk</li>
+            <li>Zabeel Palace</li>
+            <li>Private Transport included</li>
+          </ul>
+          <a href="https://wa.me/971504843172" class="btn pkg-btn" rel="noopener noreferrer" target="_blank">Book Now</a>
+        </div>
+      </div>
+      <!-- Abu Dhabi -->
+      <div class="pkg-card featured">
+        <div class="pkg-img"><img src="assets/mask_group.png" alt="Private Abu Dhabi Full Day" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="pkg-badge">🕌 Abu Dhabi</span>
+          <h3 class="pkg-name">Private Abu Dhabi Full Day</h3>
+          <div class="pkg-price">AED 800</div>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.6);margin-bottom:12px">⏰ Full Day 8AM – 5PM</p>
+          <ul class="pkg-features">
+            <li>Sheikh Zayed Grand Mosque — Entry included</li>
+            <li>Abu Dhabi Heritage Village (Free entry)</li>
+            <li>Presidential Palace — Outside tourist access</li>
+            <li>Emirates Palace — Outside tourist access</li>
+            <li>Ferrari World — Outside tourist access</li>
+            <li>Yas Island &amp; Corniche Drive</li>
+            <li>Private clean vehicle + professional driver</li>
+          </ul>
+          <a href="https://wa.me/971504843172" class="btn pkg-btn" rel="noopener noreferrer" target="_blank">Book Now</a>
+        </div>
+      </div>
+      <!-- Khorfakkan Tour -->
+      <div class="pkg-card">
+        <div class="pkg-img"><img src="assets/img_08.png" alt="Khorfakkan Day Tour" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="pkg-badge">Scenic</span>
+          <h3 class="pkg-name">Khorfakkan Day Tour</h3>
+          <div style="font-size:.82rem;color:#777;margin:4px 0 12px">⏰ Full Day 8AM – 5PM</div>
+          <ul class="pkg-features">
+            <li>Al Rafisah Dam</li>
+            <li>Wadi Shees &amp; Shees Park</li>
+            <li>Al Suhub Rest House</li>
+            <li>Khorfakkan Beach</li>
+            <li>Khorfakkan Amphitheatre &amp; Waterfall</li>
+            <li>Al Rabi Tower</li>
+            <li>Najd Al Maqsar Heritage Village</li>
+          </ul>
+          <div style="font-size:1.3rem;font-weight:800;color:var(--gold);margin:12px 0">Contact for Price</div>
+          <a href="https://wa.me/971504843172" class="btn pkg-btn" rel="noopener noreferrer" target="_blank">Enquire Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY TOURS -->
+    <div class="pkg-section" id="tab-day">
+      <!-- Khorfakkan -->
+      <div class="pkg-card">
+        <div class="pkg-img"><img src="assets/img_10.png" alt="Khorfakkan Full Day Tour" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="pkg-badge">Nature</span>
+          <h3 class="pkg-name">Khorfakkan Full Day Tour</h3>
+          <div class="pkg-price">AED 1,100</div>
+          <p style="font-size:.82rem;color:#777;margin-bottom:12px">⏰ Full Day 8AM – 5PM</p>
+          <ul class="pkg-features">
+            <li>Al Rafisah Dam</li>
+            <li>Wadi Shees &amp; Shees Park</li>
+            <li>Al Suhub Rest House</li>
+            <li>Khorfakkan Beach</li>
+            <li>Khorfakkan Amphitheatre &amp; Waterfall</li>
+            <li>Al Rabi Tower</li>
+            <li>Najd Al Maqsar Heritage Village</li>
+          </ul>
+          <a href="https://wa.me/971504843172" class="btn pkg-btn" rel="noopener noreferrer" target="_blank">Book Now</a>
+        </div>
+      </div>
+      <!-- Hatta -->
+      <div class="pkg-card featured">
+        <div class="pkg-img"><img src="assets/img_09.png" alt="Hatta Full Day Tour" loading="lazy" /></div>
+        <div class="pkg-body">
+          <span class="pkg-badge">🏔️ Hatta</span>
+          <h3 class="pkg-name">Hatta Full Day Tour</h3>
+          <div class="pkg-price">AED 1,100</div>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.6);margin-bottom:12px">⏰ Full Day 8AM – 5PM</p>
+          <ul class="pkg-features">
+            <li>Burj Booma Tower</li>
+            <li>Masfout Museum</li>
+            <li>Masfout Farm House</li>
+            <li>Hatta Dam</li>
+            <li>Hatta Honey Bee Farm</li>
+            <li>Heritage Village</li>
+            <li>Hatta Hill Park</li>
+          </ul>
+          <a href="https://wa.me/971504843172" class="btn pkg-btn" rel="noopener noreferrer" target="_blank">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:40px">
+      <a href="https://wa.me/971504843172" class="btn btn-navy" rel="noopener noreferrer" target="_blank">📞 Custom Package? WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" id="gallery">
+  <div class="container">
+    <p class="tag">Photo Gallery</p>
+    <h2 class="sec-title">Moments Worth Remembering</h2>
+    <p class="sec-sub">A glimpse into the incredible experiences awaiting you in Dubai.</p>
+    <div class="gallery-grid">
+      <!-- col 1: tall (spans 2 rows) -->
+      <div class="g-item g-tall">
+        <img src="assets/img_13.png" alt="Gallery" />
+      </div>
+      <div class="g-item">
+        <img src="assets/img_14.png" alt="Gallery" />
+      </div>
+      <div class="g-item">
+        <img src="assets/unsplash_fCW1hWq2nq0.png" alt="Gallery" />
+      </div>
+      <div class="g-item">
+        <img src="assets/unsplash_FQ96bh4O1tY.png" alt="Gallery" />
+      </div>
+      <div class="g-item g-wide"><img src="assets/img_05.png" alt="Gallery" /></div>
+      <div class="g-item"><img src="assets/img_06.png" alt="Gallery" /></div>
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <a href="https://wa.me/971504843172" class="btn btn-navy">See More Photos</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec sec-light" id="services">
+  <div class="container">
+    <p class="tag">What We Do</p>
+    <h2 class="sec-title">Our Premium Travel Services</h2>
+    <p class="sec-sub">From luxury tours and cultural explorations to thrilling desert adventures, we design unforgettable journeys.</p>
+    <div class="srv-grid">
+      <div class="srv-card">
+        <div class="srv-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        </div>
+        <h3>Desert Safari</h3>
+        <p>Red dune bashing, sandboarding, and sunset photos in the Arabian desert.</p>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+        </div>
+        <h3>Adventure Tours</h3>
+        <p>Quad biking, dune bashing &amp; camel rides for thrill seekers.</p>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <h3>Expert Guides</h3>
+        <p>Certified local guides ensuring a safe and memorable experience.</p>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </div>
+        <h3>Custom Itineraries</h3>
+        <p>Personalized travel plans tailored to your interests and budget.</p>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5C3.89 3 3.01 3.9 3.01 5L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        </div>
+        <h3>Flexible Schedules</h3>
+        <p>Plan trips on your preferred dates and times with ease.</p>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </div>
+        <h3>Travel Insurance</h3>
+        <p>Comprehensive insurance coverage included in all packages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-box">
+        <img src="assets/img_09.png" alt="About Aswad Adventures" />
+        <div class="about-stat-badge">
+          <h3>5K+</h3>
+          <p>Happy Travelers</p>
+        </div>
+      </div>
+      <div>
+        <p class="tag">About Us</p>
+        <h2 class="sec-title">Committed to Creating Memorable Dubai Journeys</h2>
+        <p style="margin-bottom:12px">At <strong>Aswad Adventures</strong>, we offer unparalleled experiences showcasing the best of Dubai. Our local experts craft personalized itineraries tailored to your interests.</p>
+        <p>Whether iconic landmarks, desert adventures, or hidden gems — we prioritize your comfort at every step.</p>
+        <ul class="check-list">
+          <li>10+ Years of Premium Travel Expertise</li>
+          <li>Certified &amp; Experienced Local Guides</li>
+          <li>24/7 On-Trip Customer Support</li>
+          <li>100% Customisable Travel Packages</li>
+          <li>Trusted by 5,000+ Happy Travellers</li>
+        </ul>
+        <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap">
+          <a href="https://wa.me/971504843172" class="btn">Discover Us</a>
+          <a href="#packages" class="btn btn-navy">View Packages</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="sec sec-light" id="why">
+  <div class="container">
+    <p class="tag">Why Choose Us</p>
+    <h2 class="sec-title">Your Trusted Travel Partner</h2>
+    <p class="sec-sub">Highly trained guides, personalized itineraries &amp; deep knowledge of Dubai — every journey seamless and unforgettable.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg></div>
+        <h4>10 Years Experience</h4><p>Countless memorable trips curated across Dubai over a decade.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></div>
+        <h4>Dubai Office Branch</h4><p>Visit our Deira branch for personalized services and exclusive packages.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5C3.89 3 3 3.9 3 5v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-7-9h-2v2H8v2h2v2h2v-2h2v-2h-2z"/></svg></div>
+        <h4>Best Travel Schedule</h4><p>End-to-end itinerary management that eliminates planning stress.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></div>
+        <h4>Secure Payments</h4><p>Credit Card, PayPal, Bank Transfer — all fully secure.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
+        <h4>Safari Insurance</h4><p>Travel with confidence — fully covered throughout your adventure.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg></div>
+        <h4>5-Star Rated</h4><p>98% satisfaction rate from thousands of happy travelers worldwide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING STEPS -->
+<section class="sec" id="book">
+  <div class="container">
+    <p class="tag" style="display:block;text-align:center">Reservation Steps</p>
+    <h2 class="sec-title" style="text-align:center">Our Simple Booking Process</h2>
+    <p class="sec-sub" style="margin:0 auto 52px;text-align:center">Book your Dubai adventure in 3 simple steps.</p>
+    <div class="steps-row">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <h3>Make Online Appointment</h3>
+        <p>Schedule your appointment online and get ready for an exceptional Dubai adventure.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <h3>Confirm Your Date</h3>
+        <p>Confirm your date with us and we'll ensure everything is set for a seamless experience.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <h3>Happy Travelling</h3>
+        <p>Embark on your journey with joy and peace of mind — we make every step unforgettable!</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px">
+      <a href="https://wa.me/971504843172" class="btn">Book Now on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<div class="testi-section">
+  <div class="testi-inner">
+    <div class="testi-quote-icon"><svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg></div>
+    <div class="stars">★★★★★</div>
+    <blockquote>"Traveling with Aswad Adventures was the best decision I made! From the seamless booking to the exceptional guides, every part of my trip was perfect. I felt cared for and enjoyed every single moment. Highly recommended!"</blockquote>
+    <div class="testi-author">
+      <div class="testi-avatar">D</div>
+      <cite>David R. — Verified Traveller</cite>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <p class="tag">Get In Touch</p>
+        <h2 class="sec-title">Ready to Start Your Adventure?</h2>
+        <p style="margin-bottom:22px">Available 7 days a week to help you plan your dream Dubai journey.</p>
+        <a class="contact-item" href="https://wa.me/971504843172">
+          <span class="contact-ico"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+          <div><strong style="display:block;color:var(--navy);font-size:.9rem">WhatsApp</strong><span style="font-size:.83rem;color:#777">+971 50 484 3172</span></div>
+        </a>
+        <a class="contact-item" href="mailto:contact@aswadadventures.com">
+          <span class="contact-ico"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+          <div><strong style="display:block;color:var(--navy);font-size:.9rem">Email</strong><span style="font-size:.83rem;color:#777">contact@aswadadventures.com</span></div>
+        </a>
+        <div class="contact-item">
+          <span class="contact-ico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
+          <div><strong style="display:block;color:var(--navy);font-size:.9rem">Location</strong><span style="font-size:.83rem;color:#777">Deira Branch, Dubai, UAE</span></div>
+        </div>
+        <div style="margin-top:28px">
+          <a href="https://wa.me/971504843172" class="btn" target="_blank">💬 Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div>
+        <form class="contact-form" onsubmit="return false;">
+          <input type="text" placeholder="Your Full Name" required />
+          <input type="email" placeholder="Email Address" required />
+          <input type="tel" placeholder="Phone / WhatsApp Number" />
+          <select required>
+            <option value="" disabled selected>Select a Package</option>
+            <option>Evening Desert Safari – AED 89</option>
+            <option>Premium Evening Desert – AED 250</option>
+            <option>Custom Package</option>
+          </select>
+          <textarea rows="4" placeholder="Tell us about your dream trip..."></textarea>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">ASWAD <span>ADVENTURES</span></div>
+        <p class="foot-desc">Premium travel experiences for the modern explorer. We turn dream journeys into unforgettable realities across Dubai and UAE.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Packages</h4>
+        <ul>
+          <li><a href="#packages">Evening Desert</a></li>
+          <li><a href="#packages">Premium Desert</a></li>
+          <li><a href="#packages">Burj Khalifa</a></li>
+          <li><a href="#packages">Custom Tours</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://wa.me/971504843172">+971 50 484 3172</a></li>
+          <li><a href="mailto:contact@aswadadventures.com">contact@aswadadventures.com</a></li>
+          <li><span>Deira, Dubai, UAE</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 ASWAD ADVENTURES. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/971504843172" class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  const ham = document.getElementById('hamburger');
+  const nav = document.getElementById('navLinks');
+  ham.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.background =
+      window.scrollY > 50 ? 'rgba(10,30,55,1)' : 'rgba(10,30,55,.96)';
+  });
+
+  // Package tabs
+  function showTab(id) {
+    document.querySelectorAll('.pkg-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.pkg-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
